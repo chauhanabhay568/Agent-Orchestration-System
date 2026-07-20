@@ -147,8 +147,8 @@ User Request
      │
      ▼
 ┌─────────────┐      queries       ┌──────────────────┐
-│  Supervisor  │◄──────────────────│  Long-term Memory │
-│   (planner)  │                   │    (ChromaDB)      │
+│  Supervisor  │◄──────────────────│  Long-term Memory│
+│   (planner)  │                   │    (ChromaDB)    │
 └──────┬───────┘                   └──────────────────┘
        │ ExecutionPlan
        ▼
