@@ -223,6 +223,10 @@ agent-orchestrator/
 ├── DESIGN.md
 ├── pyproject.toml
 ├── docker-compose.yml
+├── models/
+│   └── entities.py            # section 3 entities (single source of truth)
+├── scripts/
+│   └── test_planning.py       # manual CLI smoke test for planning
 ├── agents/
 │   ├── supervisor.py
 │   ├── specialists/
