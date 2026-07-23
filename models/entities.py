@@ -1,6 +1,18 @@
 """Core entities of the system, as defined in DESIGN.md section 3.
 
 Agents are just functions that read and transform this state.
+
+models/entities.py is the file that defines the actual "shape" of every piece of 
+data that flows through your system — it's the shared vocabulary all your agents 
+use to talk to each other.
+
+Why it exists
+
+Without it, every function you write (make_plan, run_research_specialist, etc.) 
+would be passing around loosely-structured dictionaries — {"stuff": "...", "other_stuff": 123} — 
+and nothing would stop one function from sending a different shape than another function expects. 
+entities.py fixes that by defining strict, validated classes (using Pydantic) that every part of 
+the system agrees to use.
 """
 
 from pydantic import BaseModel
