@@ -22,3 +22,6 @@ build/
 # IDE
 .idea/
 .vscode/
+
+# Claude Code (credentials/local config; skills are safe to commit)
+.claude/settings.local.json
