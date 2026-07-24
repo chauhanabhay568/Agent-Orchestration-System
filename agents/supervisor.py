@@ -3,10 +3,7 @@
 DESIGN.md section 4 — the planner node. This is build-order step 1 scope:
 planning only, no memory retrieval yet.
 
-Provider support:
-- "groq"  — uses Groq's OpenAI-compatible API (chat.completions + JSON mode)
-- "openai" — uses OpenAI's responses.parse() API (default)
-Set PLANNING_PROVIDER env var to switch; defaults to "groq" when GROQ_API_KEY is set.
+Uses OpenAI's responses.parse() API with gpt-4o-mini.
 """
 
 """
@@ -14,10 +11,6 @@ Set PLANNING_PROVIDER env var to switch; defaults to "groq" when GROQ_API_KEY is
               │
               ▼
         make_plan()
-              │
-              ▼
-        Choose Provider
-        (OpenAI / Groq)
               │
               ▼
         Send SYSTEM_PROMPT + User Request
@@ -35,8 +28,6 @@ Set PLANNING_PROVIDER env var to switch; defaults to "groq" when GROQ_API_KEY is
         Return ExecutionPlan
 """
 
-import json
-import os
 import uuid
 from datetime import datetime, timezone
 
@@ -48,8 +39,6 @@ from models.entities import ExecutionPlan, Subtask
 
 load_dotenv()
 
-GROQ_BASE_URL = "https://api.groq.com/openai/v1"
-GROQ_MODEL = "llama-3.3-70b-versatile"
 OPENAI_MODEL = "gpt-4o-mini"
 
 SYSTEM_PROMPT = """\
@@ -100,36 +89,6 @@ class _PlanDraft(BaseModel):
     reasoning: str
 
 
-def _make_plan_groq(user_request: str) -> ExecutionPlan:
-    """Plan using Groq via the OpenAI-compatible chat.completions endpoint."""
-    client = OpenAI(
-        api_key=os.environ["GROQ_API_KEY"],
-        base_url=GROQ_BASE_URL,
-    )
-  # Build the completion request with the supervisor prompt and the user's
-  # request. JSON mode keeps the response machine-parseable for validation.
-    response = client.chat.completions.create(
-        model=GROQ_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_request},
-        ],
-        response_format={"type": "json_object"},
-        temperature=0.2,
-    )
-  # Validate the model output against the draft schema, then construct the
-  # final ExecutionPlan with runtime-generated metadata.
-    raw = response.choices[0].message.content
-    draft = _PlanDraft.model_validate(json.loads(raw))
-    return ExecutionPlan(
-        task_id=str(uuid.uuid4()),
-        subtasks=draft.subtasks,
-        created_at=datetime.now(timezone.utc),
-        confidence=draft.confidence,
-        reasoning=draft.reasoning,
-    )
-
-
 def _make_plan_openai(user_request: str) -> ExecutionPlan:
     """Plan using OpenAI's responses.parse() API."""
     client = OpenAI()
@@ -150,7 +109,4 @@ def _make_plan_openai(user_request: str) -> ExecutionPlan:
 
 
 def make_plan(user_request: str) -> ExecutionPlan:
-    provider = os.getenv("PLANNING_PROVIDER", "groq" if os.getenv("GROQ_API_KEY") else "openai")
-    if provider == "groq":
-        return _make_plan_groq(user_request)
     return _make_plan_openai(user_request)

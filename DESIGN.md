@@ -215,7 +215,7 @@ Fill this table in fully before Phase 1.4 — it's your actual LangGraph spec.
 | Review UI | Streamlit | you already know it from the RAG project — don't context-switch |
 | Tracing | structured JSON spans → Postgres, simple tree view | OTel is nice but optional; cut if it threatens the rest |
 | Package mgmt | uv, Python 3.11 | your standard setup |
-| LLM provider | Groq (default) + OpenAI (fallback) | Groq runs llama-3.3-70b-versatile via OpenAI-compatible API; switch with `PLANNING_PROVIDER` env var. Groq is default when `GROQ_API_KEY` is set — faster and free-tier friendly for dev. OpenAI (`gpt-4o-mini`) available as fallback via `PLANNING_PROVIDER=openai` |
+| LLM provider | OpenAI | gpt-4o-mini via OpenAI API |
 
 ## 7. Repo Structure
 

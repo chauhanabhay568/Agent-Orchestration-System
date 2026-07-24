@@ -117,19 +117,6 @@ def run_research_specialist(subtask: Subtask) -> AgentResult:
 
 OpenAI only (`gpt-4o-mini`). No alternate provider for tool calling.
 
-**Why not Groq:** Groq's current available models (`llama-3.3-70b-versatile`,
-`llama-3.1-8b-instant`) do not reliably produce OpenAI-format tool calls in an
-agentic loop. `llama-3.3-70b-versatile` generates XML-style function calls
-(`<function=web_search ...>`) that Groq's own API rejects. `llama-3.1-8b-instant`
-passes simple single-call tests but in a full agentic loop halluccinates the
-tool result and the final answer within the same malformed function call —
-never actually invoking the real tool. The dedicated Groq tool-use models
-(`llama3-groq-*-tool-use-preview`) that were built for this pattern have been
-decommissioned as of 2025.
-
-Use Groq for the Supervisor (JSON mode planning, no tool calls). Use OpenAI
-for any specialist that requires a real agentic tool loop.
-
 ### Agentic loop
 
 ```
@@ -256,9 +243,6 @@ each tool call with inputs/latency/success/first result, and the final output.
 
 ## 8. Known limitations
 
-- **Groq not supported for tool calling.** See section 4 for the full
-  explanation. This is a model capability gap, not a code issue. Revisit when
-  Groq releases a stable tool-use model.
 - **Tavily free tier.** The dev key has rate limits. For sustained load, use a
   paid Tavily key or implement request throttling.
 - **`confidence` is static (0.8).** The Research Specialist always returns 0.8.
