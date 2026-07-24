@@ -9,6 +9,53 @@ Provider support (mirrors supervisor.py):
 - "groq"   — llama-3.3-70b-versatile via Groq's OpenAI-compatible API
 - "openai" — gpt-4o-mini via OpenAI
 Set RESEARCH_PROVIDER env var to switch; defaults to "groq" when GROQ_API_KEY is set.
+
+The architecture(This is the flow you should remember):
+
+Supervisor
+      │
+      ▼
+Research Specialist
+      │
+      ▼
+Receive Subtask
+      │
+      ▼
+LLM reads Subtask
+      │
+      ▼
+Does it need web search?
+      │
+      ├─────────────── No
+      │                 │
+      │                 ▼
+      │             Final Answer
+      │
+      ▼
+     Yes
+      │
+      ▼
+Call web_search Tool
+      │
+      ▼
+Python executes Tool
+      │
+      ▼
+Search Results
+      │
+      ▼
+Give Results back to LLM
+      │
+      ▼
+Need another search?
+      │
+      ├──── Yes ───► Repeat
+      │
+      ▼
+      No
+      │
+      ▼
+Return AgentResult
 """
 
 import json

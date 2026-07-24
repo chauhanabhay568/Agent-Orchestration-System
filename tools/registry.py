@@ -42,6 +42,7 @@ WEB_SEARCH_TOOL = {
 
 # Runtime dispatch map: tool name → callable.
 # When the model says "call web_search", we look it up here and invoke it.
+#TOOL_REGISTRY is a dictionary whose "keys" are string and "values" are callabale(a function)
 TOOL_REGISTRY: dict[str, callable] = {
     "web_search": web_search,
 }
